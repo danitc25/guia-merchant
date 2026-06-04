@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catcher Merchant – Guía Interactiva Completa</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #00E676;
+    --green-dark: #00C853;
+    --green-dim: rgba(0,230,118,0.12);
+    --bg: #1a1d2e;
+    --bg2: #22263a;
+    --bg3: #2a2f45;
+    --text: #e8eaf6;
+    --text-dim: #8892b0;
+    --white: #ffffff;
+    --radius: 16px;
+    --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* PROGRESS BAR */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--green), var(--green-dark));
+    transition: width 0.5s ease;
+    z-index: 1000;
+    box-shadow: 0 0 12px var(--green);
+  }
+
+  /* HEADER */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 64px;
+    background: rgba(26,29,46,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,230,118,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--green);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--text); }
+
+  .step-counter {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+  .step-counter b { color: var(--green); }
+
+  /* MAIN LAYOUT */
+  main {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 100vh;
+    padding-top: 64px;
+  }
+
+  /* SIDEBAR NAV */
+  nav {
+    background: var(--bg2);
+    border-right: 1px solid rgba(255,255,255,0.05);
+    padding: 32px 0;
+    position: sticky;
+    top: 64px;
+    height: calc(100vh - 64px);
+    overflow-y: auto;
+  }
+
+  .nav-section {
+    padding: 0 20px;
+    margin-bottom: 8px;
+  }
+
+  .nav-label {
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 8px 12px 4px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    font-weight: 400;
+    border: 1px solid transparent;
+    margin-bottom: 2px;
+  }
+
+  .nav-item:hover {
+    background: var(--green-dim);
+    color: var(--text);
+  }
+
+  .nav-item.active {
+    background: var(--green-dim);
+    color: var(--green);
+    border-color: rgba(0,230,118,0.2);
+    font-weight: 600;
+  }
+
+  .nav-item .icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: var(--bg3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .nav-item.active .icon {
+    background: rgba(0,230,118,0.2);
+  }
+
+  .nav-item .check {
+    margin-left: auto;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+  }
+
+  .nav-item.done .check {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--bg);
+  }
+
+  /* CONTENT AREA */
+  .content {
+    padding: 48px;
+    max-width: 860px;
+  }
+
+  /* SLIDE */
+  .slide {
+    display: none;
+    animation: slideIn 0.4s ease;
+  }
+
+  .slide.active {
+    display: block;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SLIDE HEADER */
+  .slide-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--green-dim);
+    color: var(--green);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(0,230,118,0.2);
+  }
+
+  .slide h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+  }
+
+  .slide h1 em {
+    color: var(--green);
+    font-style: normal;
+  }
+
+  .slide .lead {
+    font-size: 1.05rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 600px;
+  }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+
+  .card {
+    background: var(--bg2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius);
+    padding: 24px;
+    transition: all 0.25s ease;
+    cursor: default;
+  }
+
+  .card:hover {
+    border-color: rgba(0,230,118,0.25);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+  }
+
+  .card-icon {
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+  }
+
+  .card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+
+  .card p {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* STATUS FLOW */
+  .status-flow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 32px 0;
+    flex-wrap: wrap;
+  }
+
+  .status-node {
+    background: var(--bg2);
+    border: 1.5px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 20px 24px;
+    flex: 1;
+    min-width: 160px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .status-node:hover, .status-node.lit {
+    border-color: var(--green);
+    background: var(--green-dim);
+  }
+
+  .status-node .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+  }
+  .dot.orange { background: #FF9800; box-shadow: 0 0 8px #FF9800; }
+  .dot.blue   { background: #42A5F5; box-shadow: 0 0 8px #42A5F5; }
+  .dot.gre    { background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+  .status-node h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .status-node p {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  .arrow {
+    color: var(--text-dim);
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  /* STEPS LIST */
+  .steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 24px 0;
+  }
+
+  .step-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: var(--bg2);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 18px 20px;
+    transition: all 0.25s ease;
+  }
+
+  .step-item:hover {
+    border-color: rgba(0,230,118,0.2);
+  }
+
+  .step-num {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: var(--green-dim);
+    border: 1px solid rgba(0,230,118,0.3);
+    color: var(--green);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .step-item h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+
+  .step-item p {
+    font-size: 0.83rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(0,230,118,0.08), rgba(0,200,83,0.04));
+    border: 1px solid rgba(0,230,118,0.25);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin: 24px 0;
+  }
+
+  .highlight-box .hb-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+
+  .highlight-box p {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* CONTACT CARDS */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .contact-card {
+    background: var(--bg2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius);
+    padding: 24px;
+    text-align: center;
+    transition: all 0.25s ease;
+  }
+
+  .contact-card:hover {
+    border-color: rgba(0,230,118,0.3);
+    transform: translateY(-2px);
+  }
+
+  .contact-card .c-icon { font-size: 2rem; margin-bottom: 12px; }
+
+  .contact-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .contact-card a {
+    color: var(--green);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+
+  /* QUIZ */
+  .quiz-box {
+    background: var(--bg2);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin: 28px 0;
+  }
+
+  .quiz-box h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .quiz-option {
+    background: var(--bg3);
+    border: 1.5px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 14px 18px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    transition: all 0.2s ease;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .quiz-option:hover { border-color: rgba(0,230,118,0.3); color: var(--text); }
+  .quiz-option.correct { border-color: var(--green); background: rgba(0,230,118,0.1); color: var(--green); }
+  .quiz-option.wrong { border-color: #f44336; background: rgba(244,67,54,0.1); color: #f44336; }
+
+  .quiz-feedback {
+    margin-top: 14px;
+    font-size: 0.88rem;
+    padding: 12px 16px;
+    border-radius: 8px;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(0,230,118,0.1); color: var(--green); border: 1px solid rgba(0,230,118,0.2); }
+  .quiz-feedback.fail { background: rgba(244,67,54,0.1); color: #f44336; border: 1px solid rgba(244,67,54,0.2); }
+
+  /* NAVIGATION BUTTONS */
+  .nav-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: var(--green);
+    color: var(--bg);
+  }
+  .btn-primary:hover { background: var(--green-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,230,118,0.3); }
+
+  .btn-secondary {
+    background: var(--bg3);
+    color: var(--text-dim);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .btn-secondary:hover { background: var(--bg2); color: var(--text); }
+
+  .btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+
+  /* MENU OPTIONS GRID */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 24px 0;
+  }
+
+  .menu-item {
+    background: var(--bg2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.25s ease;
+  }
+
+  .menu-item:hover {
+    border-color: rgba(0,230,118,0.2);
+    transform: translateY(-2px);
+  }
+
+  .menu-item .mi-icon { font-size: 1.5rem; margin-bottom: 10px; }
+
+  .menu-item h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+
+  .menu-item p {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* WELCOME HERO */
+  .hero {
+    text-align: center;
+    padding: 20px 0 40px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green-dim);
+    color: var(--green);
+    border: 1px solid rgba(0,230,118,0.2);
+    border-radius: 30px;
+    padding: 8px 20px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    color: var(--text-dim);
+    max-width: 520px;
+    margin: 0 auto 40px;
+    line-height: 1.75;
+  }
+
+  .hero-modules {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    text-align: left;
+    margin: 0 auto;
+    max-width: 620px;
+  }
+
+  .hero-module {
+    background: var(--bg2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .hero-module:hover {
+    border-color: rgba(0,230,118,0.25);
+    background: var(--green-dim);
+  }
+
+  .hero-module .hm-icon { font-size: 1.5rem; margin-bottom: 8px; }
+  .hero-module .hm-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* FINAL SLIDE */
+  .final-hero {
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  .trophy { font-size: 5rem; margin-bottom: 24px; display: block; animation: bounce 1s ease infinite alternate; }
+  @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+
+  .final-hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.6rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+  }
+
+  .final-hero p {
+    font-size: 1rem;
+    color: var(--text-dim);
+    max-width: 480px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    main { grid-template-columns: 1fr; }
+    nav { display: none; }
+    .content { padding: 24px; }
+    .hero h1 { font-size: 2rem; }
+    .hero-modules { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .status-flow { flex-direction: column; }
+    .arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar" style="width:0%"></div>
+
+<header>
+  <div class="logo">catcher<span>//</span></div>
+  <div class="step-counter">Paso <b id="current-step">1</b> de <b>7</b></div>
+</header>
+
+<main>
+  <!-- SIDEBAR -->
+  <nav>
+    <div class="nav-section">
+      <div class="nav-label">Módulos</div>
+
+      <div class="nav-item active" onclick="goToSlide(0)" id="nav-0">
+        <div class="icon">👋</div>
+        Bienvenida
+        <div class="check">✓</div>
+      </div>
+
+      <div class="nav-item" onclick="goToSlide(1)" id="nav-1">
+        <div class="icon">🧭</div>
+        Panel lateral
+        <div class="check">✓</div>
+      </div>
+
+      <div class="nav-item" onclick="goToSlide(2)" id="nav-2">
+        <div class="icon">📦</div>
+        Mis Pedidos
+        <div class="check">✓</div>
+      </div>
+
+      <div class="nav-item" onclick="goToSlide(3)" id="nav-3">
+        <div class="icon">🗂️</div>
+        Historial
+        <div class="check">✓</div>
+      </div>
+
+      <div class="nav-item" onclick="goToSlide(4)" id="nav-4">
+        <div class="icon">🎫</div>
+        Tickets
+        <div class="check">✓</div>
+      </div>
+
+      <div class="nav-item" onclick="goToSlide(5)" id="nav-5">
+        <div class="icon">⚙️</div>
+        Menú de Opciones
+        <div class="check">✓</div>
+      </div>
+
+      <div class="nav-item" onclick="goToSlide(6)" id="nav-6">
+        <div class="icon">🎓</div>
+        Soporte & Final
+        <div class="check">✓</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- SLIDE 0: WELCOME -->
+    <div class="slide active" id="slide-0">
+      <div class="hero">
+        <div class="hero-badge">✦ Guía Interactiva Merchant</div>
+        <h1>Bienvenido a<br><em>Catcher Merchant</em></h1>
+        <p>Esta es la herramienta web que permite a tu restaurante lanzar pedidos y monitorizar su estado en tiempo real en nuestro marketplace de última milla[cite: 2].</p>
+        <div class="hero-modules">
+          <div class="hero-module" onclick="goToSlide(1)">
+            <div class="hm-icon">🧭</div>
+            <div class="hm-title">Panel lateral</div>
+          </div>
+          <div class="hero-module" onclick="goToSlide(2)">
+            <div class="hm-icon">📦</div>
+            <div class="hm-title">Mis pedidos</div>
+          </div>
+          <div class="hero-module" onclick="goToSlide(3)">
+            <div class="hm-icon">🗂️</div>
+            <div class="hm-title">Historial</div>
+          </div>
+          <div class="hero-module" onclick="goToSlide(4)">
+            <div class="hm-icon">🎫</div>
+            <div class="hm-title">Tickets</div>
+          </div>
+          <div class="hero-module" onclick="goToSlide(5)">
+            <div class="hm-icon">⚙️</div>
+            <div class="hm-title">Menú opciones</div>
+          </div>
+          <div class="hero-module" onclick="goToSlide(6)">
+            <div class="hm-icon">📞</div>
+            <div class="hm-title">Soporte</div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" disabled>← Anterior</button>
+        <button class="btn btn-primary" onclick="nextSlide()">Comenzar inducción →</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 1: PANEL LATERAL -->
+    <div class="slide" id="slide-1">
+      <div class="slide-tag">📍 Módulo 1</div>
+      <h1>El <em>Panel Lateral</em></h1>
+      <p class="lead">Ubicado permanentemente a la izquierda de la interfaz, este desplegable agrupa todas las opciones operativas esenciales de tu comercio[cite: 2].</p>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon">📦</div>
+          <h3>Mis Pedidos</h3>
+          <p>La central de control en vivo para visualizar, validar y seguir las órdenes activas[cite: 2].</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🗂️</div>
+          <h3>Historial</h3>
+          <p>Archivo completo de pedidos finalizados con rango de filtros por fechas de facturación[cite: 2].</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎫</div>
+          <h3>Tickets</h3>
+          <p>Módulo de incidencias para consultar el avance de reclamaciones generadas[cite: 2].</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚙️</div>
+          <h3>Configuración</h3>
+          <p>Parámetros técnicos de la cuenta del establecimiento y preferencias básicas[cite: 2].</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">➕</div>
+          <h3>Crear Pedido</h3>
+          <p>Botón rápido manual para dar de alta órdenes directamente desde la barra del local[cite: 2].</p>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <div class="hb-label">🌍 Soporte Multidioma</div>
+        <p>¿Tienes personal internacional? La plataforma Merchant puede alternarse al instante entre <strong>Español (ES)</strong>, <strong>Portugués (PT)</strong> e <strong>Inglés (EN)</strong> desde los selectores del panel inferior[cite: 2].</p>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="prevSlide()">← Anterior</button>
+        <button class="btn btn-primary" onclick="nextSlide()">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: MIS PEDIDOS -->
+    <div class="slide" id="slide-2">
+      <div class="slide-tag">📍 Módulo 2</div>
+      <h1><em>Mis Pedidos (En vivo)</em></h1>
+      <p class="lead">Aquí monitorizas en tiempo real el flujo logístico de tu local. Cada orden transita de forma automática por tres estados lógicos[cite: 2]:</p>
+
+      <div class="status-flow">
+        <div class="status-node" onclick="this.classList.toggle('lit')">
+          <div class="dot orange"></div>
+          <h4>⏳ Pendientes</h4>
+          <p>El pedido ingresó correctamente a Catcher. Los riders disponibles en la zona ya lo visualizan para aceptarlo[cite: 2].</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="status-node" onclick="this.classList.toggle('lit')">
+          <div class="dot blue"></div>
+          <h4>✅ Aceptados</h4>
+          <p>Un rider tomó la orden. En la pantalla se despliega su nombre, contacto y ficha del repartidor asignado[cite: 2].</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="status-node" onclick="this.classList.toggle('lit')">
+          <div class="dot gre"></div>
+          <h4>🏁 Finalizado</h4>
+          <p>El rider entregó el paquete en destino y lo marcó en su app. El pedido se cierra de manera automática[cite: 2].</p>
+        </div>
+      </div>
+
+      <p style="font-size:0.8rem;color:var(--text-dim);margin-bottom:24px;">💡 Haz clic sobre los módulos para iluminar la fase del proceso[cite: 3].</p>
+
+      <!-- QUIZ 1 -->
+      <div class="quiz-box">
+        <h3>🧠 Comprobación de flujo</h3>
+        <p style="font-size:0.88rem;color:var(--text-dim);margin-bottom:16px;">¿En qué estado de la pantalla puedes verificar simplemente que la plataforma recibió el pedido correctamente desde tu integrador?[cite: 2]</p>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="checkQuiz(this, false, 'quiz1')">Aceptados[cite: 2]</div>
+          <div class="quiz-option" onclick="checkQuiz(this, true, 'quiz1')">Pendientes[cite: 2]</div>
+          <div class="quiz-option" onclick="checkQuiz(this, false, 'quiz1')">Finalizados[cite: 2]</div>
+        </div>
+        <div class="quiz-feedback" id="quiz1-ok">✓ ¡Correcto! El estado "Pendiente" confirma el ingreso exitoso de la comanda a nuestros servidores[cite: 2].</div>
+        <div class="quiz-feedback" id="quiz1-fail">✗ No es del todo correcto. Recuerda que en estado <strong>Pendientes</strong> es donde validas que ha sido recibido correctamente por la plataforma antes de que un rider lo asigne[cite: 2].</div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="prevSlide()">← Anterior</button>
+        <button class="btn btn-primary" onclick="nextSlide()">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: HISTORIAL -->
+    <div class="slide" id="slide-3">
+      <div class="slide-tag">📍 Módulo 3</div>
+      <h1>Sección de <em>Historial</em></h1>
+      <p class="lead">Para auditorías internas, cierres de caja o consultas operativas, el Historial guarda el registro completo de la actividad pasada[cite: 2].</p>
+
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div>
+            <h4>Apertura del módulo</h4>
+            <p>Selecciona 'Historial' desde el menú izquierdo del Merchant[cite: 2].</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div>
+            <h4>Filtrado de fechas personalizado</h4>
+            <p>Ingresa el rango cronológico que requieres evaluar (Ejemplo estándar: `2023-09-27 a 2024-05-23`) para acotar los registros de facturación[cite: 2].</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div>
+            <h4>Inspección de ID único</h4>
+            <p>Verás el listado de transacciones, indicando si terminaron de manera normal o terminaron marcadas como canceladas[cite: 2].</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div>
+            <h4>Descarga de bases de datos</h4>
+            <p>Haz uso del botón interactivo <strong style="color:var(--green)">Exportar</strong> si necesitas procesar la información en hojas de cálculo externas[cite: 2].</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="prevSlide()">← Anterior</button>
+        <button class="btn btn-primary" onclick="nextSlide()">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: TICKETS -->
+    <div class="slide" id="slide-4">
+      <div class="slide-tag">📍 Módulo 4</div>
+      <h1>Módulo de <em>Tickets</em></h1>
+      <p class="lead">Centraliza y gestiona las incidencias y reclamaciones operativas de tus despachos de forma transparente y sin llamadas infinitas[cite: 2].</p>
+
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">⚡</div>
+          <div>
+            <h4>Orden Cronológico Completo</h4>
+            <p>Las incidencias se muestran ordenadas automáticamente desde la reclamación más reciente hasta la más antigua de tus locales[cite: 2].</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">🔍</div>
+          <div>
+            <h4>Inspección con un Clic</h4>
+            <p>Basta con hacer clic sobre la acción <strong>"Ver"</strong> en la comanda afectada para desplegar el panel de detalles técnicos en pantalla[cite: 2].</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">📋</div>
+          <div>
+            <h4>Datos Transparentes</h4>
+            <p>Al abrir el ticket verás la descripción del caso ingresada, el diagnóstico logístico y la resolución final otorgada por soporte[cite: 2].</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cards-grid" style="margin-top:24px">
+        <div class="card">
+          <div class="card-icon">🟡</div>
+          <h3>Abierto</h3>
+          <p>La incidencia fue registrada y está a la espera de ser procesada por un agente técnico[cite: 2].</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔵</div>
+          <h3>Asignado</h3>
+          <p>El caso ya está bajo revisión e investigación del equipo logístico de Catcher[cite: 2].</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🟢</div>
+          <h3>Denegado / Resuelto</h3>
+          <p>El ticket ha sido evaluado y cerrado formalmente con su correspondiente dictamen en la ficha[cite: 2].</p>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="prevSlide()">← Anterior</button>
+        <button class="btn btn-primary" onclick="nextSlide()">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: MENÚ OPCIONES -->
+    <div class="slide" id="slide-5">
+      <div class="slide-tag">📍 Módulo 5</div>
+      <h1>El <em>Menú de Opciones</em></h1>
+      <p class="lead">El panel inferior representa el núcleo administrativo y de finanzas corporativas para la gestión avanzada de la cuenta del restaurante[cite: 2].</p>
+
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="mi-icon">💰</div>
+          <h4>Saldo Disponible y Recarga</h4>
+          <p>Monitoreo del saldo financiero de la sociedad comercial y pasarela directa para añadir fondos mediante el botón interactivo de recarga[cite: 2].</p>
+        </div>
+        <div class="menu-item">
+          <div class="mi-icon">🏪</div>
+          <h4>Mis Tiendas</h4>
+          <p>Gestión multi-local centralizada. Permite supervisar varias sucursales y franquicias bajo un mismo perfil administrativo[cite: 2].</p>
+        </div>
+        <div class="menu-item">
+          <div class="mi-icon">🧾</div>
+          <h4>Mis Facturas</h4>
+          <p>Repositorio contable completo. Acceso histórico a los documentos de facturación emitidos con descarga directa en formato PDF[cite: 2].</p>
+        </div>
+        <div class="menu-item">
+          <div class="mi-icon">📊</div>
+          <h4>Informes de Operación</h4>
+          <p>Métricas de rendimiento. Desglose detallado de todos los envíos anunciados y entregados con filtros de rangos de fechas para exportación[cite: 2].</p>
+        </div>
+        <div class="menu-item">
+          <div class="mi-icon">👥</div>
+          <h4>Control de Usuarios</h4>
+          <p>Asignación de credenciales. Creación de accesos secundarios para encargados de cocina, limitando o expandiendo sus niveles de permisos en las tiendas[cite: 2].</p>
+        </div>
+      </div>
+
+      <!-- QUIZ 2 -->
+      <div class="quiz-box">
+        <h3>🧠 Comprobación administrativa</h3>
+        <p style="font-size:0.88rem;color:var(--text-dim);margin-bottom:16px;">¿Desde qué apartado del sistema debes descargar los documentos en PDF para tu control de contabilidad mensual?[cite: 2]</p>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="checkQuiz(this, false, 'quiz2')">Buscando en la pestaña general de Tickets[cite: 2]</div>
+          <div class="quiz-option" onclick="checkQuiz(this, true, 'quiz2')">En el panel de Menú de Opciones → Mis Facturas[cite: 2]</div>
+          <div class="quiz-option" onclick="checkQuiz(this, false, 'quiz2')">Filtrando el Historial por rango de fechas[cite: 2]</div>
+        </div>
+        <div class="quiz-feedback" id="quiz2-ok">✓ ¡Es correcto! La contabilidad y facturas legales en PDF se gestionan exclusivamente desde la sección dedicada en el Menú de Opciones[cite: 2].</div>
+        <div class="quiz-feedback" id="quiz2-fail">✗ No. Recuerda que debes dirigirte de forma directa al submenú de <strong>Mis Facturas</strong> dentro de la sección general de Opciones para bajar tus archivos PDF[cite: 2].</div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="prevSlide()">← Anterior</button>
+        <button class="btn btn-primary" onclick="nextSlide()">Finalizar inducción →</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: SOPORTE & FINAL -->
+    <div class="slide" id="slide-6">
+      <div class="slide-tag">📍 Módulo 6</div>
+      <h1>Canales de <em>Soporte Integral</em></h1>
+      <p class="lead">Para incidencias logísticas o configuraciones técnicas, dispones de vías de comunicación directa en tiempo real con el equipo de soporte[cite: 2].</p>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="c-icon">💬</div>
+          <h4>Chat de Soporte Técnico</h4>
+          <p style="font-size:0.85rem;color:var(--text-dim);margin-bottom:12px;">Acceso directo desde el icono flotante de la esquina inferior derecha del Merchant Web[cite: 2].</p>
+          <a href="mailto:reclamaciones@catcher.es">reclamaciones@catcher.es[cite: 2]</a>
+        </div>
+        <div class="contact-card">
+          <div class="c-icon">📱</div>
+          <h4>Soporte vía WhatsApp</h4>
+          <p style="font-size:0.85rem;color:var(--text-dim);margin-bottom:12px;">Canal de mensajería instantánea directa para atención de incidencias en tus envíos[cite: 2].</p>
+          <a href="https://wa.me/34685789302" target="_blank">+34 685 78 93 02[cite: 2]</a>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <div class="hb-label">⚡ Recomendación Operativa</div>
+        <p>Ante una incidencia crítica en un pedido en curso, la vía más ágil es activar el **Chat en línea** incrustado en tu plataforma Merchant o un mensaje por **WhatsApp** para recibir soporte inmediato[cite: 2].</p>
+      </div>
+
+      <!-- FINAL HERO -->
+      <div class="final-hero" style="margin-top:40px">
+        <span class="trophy">🎓</span>
+        <h1>¡Inducción Completada!</h1>
+        <p>Has finalizado con éxito la revisión interactiva del manual de operaciones de Catcher Merchant[cite: 2, 3]. Tu negocio ya está listo para operar al máximo rendimiento en nuestra red logística[cite: 2].</p>
+        <button class="btn btn-primary" onclick="restartGuide()" style="font-size:1rem;padding:14px 32px;">
+          🔄 Reiniciar Guía Interactiva
+        </button>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="prevSlide()">← Anterior</button>
+        <button class="btn btn-primary" disabled>Fin de la Guía ✓</button>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</main>
+
+<script>
+  let currentSlide = 0;
+  const total = 7;
+
+  function goToSlide(n) {
+    document.getElementById('slide-' + currentSlide).classList.remove('active');
+    document.getElementById('nav-' + currentSlide).classList.remove('active');
+    document.getElementById('nav-' + currentSlide).classList.add('done');
+
+    currentSlide = n;
+
+    document.getElementById('slide-' + currentSlide).classList.add('active');
+    document.getElementById('nav-' + currentSlide).classList.add('active');
+    document.getElementById('nav-' + currentSlide).classList.remove('done');
+
+    document.getElementById('current-step').textContent = currentSlide + 1;
+
+    const pct = ((currentSlide) / (total - 1)) * 100;
+    document.getElementById('progress-bar').style.width = pct + '%';
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function nextSlide() {
+    if (currentSlide < total - 1) goToSlide(currentSlide + 1);
+  }
+
+  function prevSlide() {
+    if (currentSlide > 0) goToSlide(currentSlide - 1);
+  }
+
+  function checkQuiz(el, isCorrect, quizId) {
+    const siblings = el.parentElement.querySelectorAll('.quiz-option');
+    siblings.forEach(s => s.style.pointerEvents = 'none');
+    el.classList.add(isCorrect ? 'correct' : 'wrong');
+
+    const okEl = document.getElementById(quizId + '-ok');
+    const failEl = document.getElementById(quizId + '-fail');
+
+    if (isCorrect) {
+      okEl.classList.add('show', 'ok');
+    } else {
+      failEl.classList.add('show', 'fail');
+      siblings.forEach(s => {
+        if (s !== el) s.style.opacity = '0.4';
+      });
+    }
+  }
+
+  function restartGuide() {
+    for (let i = 0; i < total; i++) {
+      document.getElementById('nav-' + i).classList.remove('done', 'active');
+    }
+    // Ocultar feedbacks de quizes anteriores al reiniciar
+    document.querySelectorAll('.quiz-feedback').forEach(f => f.classList.remove('show', 'ok', 'fail'));
+    document.querySelectorAll('.quiz-option').forEach(o => {
+      o.style.pointerEvents = 'auto';
+      o.style.opacity = '1';
+      o.classList.remove('correct', 'wrong');
+    });
+    goToSlide(0);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextSlide();
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   prevSlide();
+  });
+</script>
+</body>
+</html>
